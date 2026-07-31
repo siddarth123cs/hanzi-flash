@@ -1,4 +1,4 @@
-import { Sun, Moon, Download, Upload } from 'lucide-react'
+import { Sun, Moon, Download, Upload, LogOut, Loader2 } from 'lucide-react'
 
 /**
  * Navbar — adaptive navigation.
@@ -11,6 +11,9 @@ import { Sun, Moon, Download, Upload } from 'lucide-react'
  *   isDark      – boolean
  *   toggleTheme – fn
  *   stats       – { total, due, graduated }
+ *   syncing     – boolean
+ *   user        – Supabase user object
+ *   onSignOut   – fn
  *   onExport    – fn
  *   onImport    – fn
  */
@@ -20,7 +23,7 @@ const NAV_ITEMS = [
   { key: 'list', label: 'Words', icon: '📖' },
 ]
 
-export default function Navbar({ page, setPage, isDark, toggleTheme, stats, onExport, onImport }) {
+export default function Navbar({ page, setPage, isDark, toggleTheme, stats, syncing, user, onSignOut, onExport, onImport }) {
   function handleImportClick() {
     const input = document.createElement('input')
     input.type = 'file'
@@ -74,6 +77,18 @@ export default function Navbar({ page, setPage, isDark, toggleTheme, stats, onEx
         </div>
 
         <div className="mt-auto space-y-1">
+          {/* Sync indicator */}
+          {syncing && (
+            <div className="flex items-center gap-2 px-3 py-1.5 text-xs text-blue-400">
+              <Loader2 size={13} className="animate-spin" /> Syncing…
+            </div>
+          )}
+
+          {/* User email */}
+          {user && (
+            <p className="px-3 py-1 text-xs text-gray-400 truncate">{user.email}</p>
+          )}
+
           {/* Theme toggle */}
           <button
             onClick={toggleTheme}
@@ -97,6 +112,14 @@ export default function Navbar({ page, setPage, isDark, toggleTheme, stats, onEx
             className="flex items-center gap-3 w-full px-3 py-2 rounded-xl text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
           >
             <Upload size={16} /> Import JSON
+          </button>
+
+          {/* Sign out */}
+          <button
+            onClick={onSignOut}
+            className="flex items-center gap-3 w-full px-3 py-2 rounded-xl text-sm text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+          >
+            <LogOut size={16} /> Sign Out
           </button>
         </div>
       </aside>
