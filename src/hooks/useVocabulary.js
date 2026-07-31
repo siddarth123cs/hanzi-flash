@@ -44,10 +44,21 @@ function saveToStorage(words) {
  * Swap the loadFromStorage / saveToStorage functions with Supabase calls
  * to migrate to a remote backend without touching any component.
  */
+/**
+ * Merge seed words into stored words — adds any seed word whose id
+ * doesn't already exist in localStorage so new seeds appear for
+ * existing users without overwriting their progress or custom words.
+ */
+function mergeWithSeed(stored) {
+  const storedIds = new Set(stored.map((w) => w.id))
+  const newSeeds = SEED_WORDS.filter((w) => !storedIds.has(w.id))
+  return newSeeds.length ? [...stored, ...newSeeds] : stored
+}
+
 export function useVocabulary() {
   const [words, setWords] = useState(() => {
     const stored = loadFromStorage()
-    return stored ?? SEED_WORDS
+    return stored ? mergeWithSeed(stored) : SEED_WORDS
   })
 
   // Persist on every change
