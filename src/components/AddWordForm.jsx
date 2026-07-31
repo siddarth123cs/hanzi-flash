@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { pinyin } from 'pinyin-pro'
 import { PlusCircle, Trash2 } from 'lucide-react'
 
-const PRESET_TAGS = ['HSK1', 'HSK2', 'HSK3', 'HSK4', 'HSK5', 'HSK6', 'Food', 'Greetings', 'Travel', 'Business', 'Family', 'Numbers']
+const PRESET_TAGS = ['HSK1', 'HSK2', 'HSK3', 'HSK4', 'HSK5', 'HSK6', 'Food', 'Greetings', 'Travel', 'Business', 'Family', 'Numbers', 'Mengwei', 'Preply Class']
 
 const BLANK_EXAMPLE = { chinese: '', pinyin: '', english: '' }
 
